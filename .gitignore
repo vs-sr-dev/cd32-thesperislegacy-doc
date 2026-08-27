@@ -1,0 +1,10 @@
+_work/
+__pycache__/
+*.pyc
+*.iso
+*.cue
+*.wav
+*.bin
+*.mod
+# rendered output lives in _work/; docs/img holds the few committed figures
+!docs/img/*.png
