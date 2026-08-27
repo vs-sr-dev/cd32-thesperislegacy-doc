@@ -43,8 +43,16 @@ lowlevel.library   nonvolatile.library
 ```
 
 `lowlevel.library` and `nonvolatile.library` ship in `Libs/` because they are
-CD32 additions — the pad reader and the flash-memory save store. The other
-three are Kickstart. `input.device` is named as well.
+CD32 additions — the pad reader and the flash-memory save store — and because
+they only entered the Workbench distribution with 3.1, so a title could not
+assume a machine had them. The other three are Kickstart. `input.device` is
+named as well.
+
+Commodore's developer notes list exactly five modules as new for the console:
+`lowlevel.library`, `nonvolatile.library`, `freeanim.library`, `cd.device`
+and the CD-ROM file system. This disc uses four of the five — the two it
+ships, `freeanim.library` from ROM at boot, and `cd.device` once, from a
+384-byte command — and nothing else about it is CD32-specific at all.
 
 Seventy-two `4E AE` library calls in 1.6 MB is very few, and the top offsets
 are `-30`, `-552` (`OldOpenLibrary`), `-414` (`CloseLibrary`), `-54`, `-36`,

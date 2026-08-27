@@ -84,6 +84,16 @@ And three things that are worth more than the sum of the format:
 | [12](12-leftovers.md) | **Everything left behind** |
 | [13](13-open-questions.md) | What is still open |
 
+## A note on sources
+
+Where Commodore's own *Amiga CD32 Developer Notes* (19 May 1993, confidential
+at the time) settle something, they are quoted and marked as such — the boot
+requirement for the `.TM` block ([02](02-trademark-block.md)), the
+`freeanim.library` idiom and the model startup-sequence
+([04](04-boot-chain.md)), and the five modules the console added
+([06](06-executables.md)). Everything else here is measured from the disc,
+and says so.
+
 Platform-level findings go to
 **[cd32-platformnotes-doc](https://github.com/vs-sr-dev/cd32-platformnotes-doc)**
 rather than being duplicated here.

@@ -121,7 +121,11 @@ and `KEYBOARD` is the one the string table lists first.
 a configured printer driver, on a console, in a file no program on the disc
 opens.
 
-**`setpatch`.** 13,484 bytes of it, version 40.16, never run.
+**`setpatch`.** 13,484 bytes of it, version 40.16, never run — and now
+explainable. The model startup-sequence in Commodore's developer notes opens
+with `C:SetPatch QUIET`, and Speris follows that template's explicit-`c:`
+convention line for line while omitting the SetPatch call itself. The line
+went; the file stayed.
 
 ## 6. The message in the title music
 

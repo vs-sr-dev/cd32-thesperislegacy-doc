@@ -2,6 +2,22 @@
 
 This is the finding that reaches furthest past this title, so it goes first.
 
+## It is required, and Commodore said where to put it
+
+The *Amiga CD32 Developer Notes* (Commodore, 19 May 1993), chapter 3:
+
+> In order to boot, your title must have the Commodore trademark file right
+> after the PVD sectors.
+
+Three things at once: the block is called the **Commodore trademark file**, it
+is **required for the disc to boot**, and its position is defined relative to
+the volume descriptors rather than absolutely. On this disc the descriptors
+are at 16–18 and the path tables at 19–20, so it lands at **21**. That is a
+consequence of the layout, not a constant — which is exactly why *Prey*, whose
+volume starts at 6019, has its block at 6021.
+
+Note what the sentence does *not* say: nothing about the file's contents.
+
 ## Follow the pointer, do not compute the position
 
 The primary volume descriptor's application-use area holds:

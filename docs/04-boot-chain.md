@@ -37,6 +37,44 @@ It is a two-minute conversion of the loader, and it works perfectly. It also
 means the CD32 build never gained a CD-shaped file layout — it is a floppy
 game with the floppies replaced by four aliases.
 
+## What Commodore told developers to write
+
+The *Amiga CD32 Developer Notes* (Commodore, 19 May 1993) print a model
+startup-sequence in chapter 3, and Speris follows it closely enough that the
+differences are informative:
+
+```
+C:SetPatch QUIET
+; Only include this line if you are using locale.library
+C:Assign >NIL: LOCALE: SYS:Locale
+; here you can add any assignments that are specific to your title.
+C:Assign >NIL: WestChesterWarrior: SYS:WestChesterWarrior
+…
+; here you just start your title
+SYS:WestChesterWarrior
+```
+
+> Note that using explicit path specifications (`C:Assign` instead of just
+> `Assign`) avoids a lot of head seeking and can improve startup performance.
+
+Speris uses the explicit `c:assign` form throughout, which is the
+recommendation. What it does **not** do is run `C:SetPatch QUIET` — the first
+line of the template — while still shipping `c/setpatch`. That is the likely
+history of [the 13 KB that never runs](12-leftovers.md): the template was
+followed, the SetPatch line was dropped, and the file stayed.
+
+The notes also describe the structure the rest of this disc has:
+
+> The simpler approach is the loader program. This is a very small program
+> that gets run in the startup-sequence […] This loader program contains some
+> animation and music sequences that can quickly be put onto the screen.
+> While this animation is playing, the loader program can then proceed to
+> load the rest of the title into memory and activate it.
+
+which is what `speris-logos` is — the only one of the four programs that
+does not demand chip memory, and the only one that makes no library calls at
+all.
+
 ## `c/` — seven commands, three of them run
 
 | File | Size | `$VER:` | Run at boot? |
@@ -76,11 +114,33 @@ moveq   #0,d0
 rts
 ```
 
-Open `freeanim.library`, close it, return. There is no `freeanim.library` in
-`Libs/`, and that is correct: on a CD32 it lives in the Kickstart ROM, and
-opening it is how a program tells the machine to release the memory the boot
-animation was using. Dragonstone and Marvin's both touch it too. It is the
-one piece of genuinely CD32-specific housekeeping in the boot chain.
+Open `freeanim.library`, close it, return — and that is not a stub, it is the
+documented interface, printed in the developer notes as a one-liner:
+
+```c
+CloseLibrary(OpenLibrary("freeanim.library", 0));
+```
+
+> `OpenLibrary` […] will tell the startup animation to begin shutting down,
+> which involves removing itself from the display and freeing the resources
+> it uses. This may take a while, up to about a second. […] `CloseLibrary`
+> […] will wait for the animation to complete its shutdown.
+
+The open starts the CD32's boot animation shutting down and the close waits
+for it. There is no function to call, which is why nothing on this disc or on
+any of the other three ever calls one.
+
+There is no `freeanim.library` in `Libs/` and there never could be: of the
+five modules Commodore added for the CD32 — `lowlevel.library`,
+`nonvolatile.library`, `freeanim.library`, `cd.device` and the CD-ROM file
+system — the first two shipped with Workbench 3.1 and are therefore the two
+this disc carries, while `freeanim.library` was **never** part of a Workbench
+distribution. It exists only in the console's ROM.
+
+The notes also explain the `tst.l d0`: a title should survive the library
+being absent, because someone may run the disc on a plain Amiga with a
+CD-ROM drive. Commodore's advice was to skip the test entirely, since
+`CloseLibrary(NULL)` is harmless. Whoever wrote this one tested anyway.
 
 ## `c/cd_Double` — 384 bytes, and the only use of `cd.device`
 
@@ -94,8 +154,9 @@ move.l  #0,$24(a1)
 jsr     -456(a6)              ; DoIO
 ```
 
-and closes it. Command 33 on `cd.device` is the drive-configuration call;
-the name of the file says what it is for. This is the whole of the disc's
+and closes it. `cd.device` is the fourth of Commodore's five CD32 modules and
+lives in ROM; command 33 is a drive-configuration call, and the name of the
+file says what it is being configured for. This is the whole of the disc's
 CD-drive awareness — the game itself never opens `cd.device` and never
 touches Akiko.
 
