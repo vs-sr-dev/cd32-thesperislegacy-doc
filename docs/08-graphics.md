@@ -8,19 +8,27 @@ come out of the arithmetic and then be confirmed by looking.
 
 Each level's `PAL` chunk carries 64 entries of **three bytes each**, RGB.
 The question the platform notes insist on is whether that is real 24-bit
-colour or a 4-bit value written into a byte, so:
+colour or a 4-bit value written into a byte — and they insist on their
+*corrected* form of the test, which accepts both ways of writing a 4-bit
+value into a byte (`0xF` as `0xFF` **and** `0xF` as `0xF0`):
+
+```python
+def needs_more_than_4_bits(b):
+    return (b & 0x0F) != 0 and (b >> 4) != (b & 0x0F)
+```
 
 ```
-palette bytes with high nibble == low nibble: 1167/3072 (38.0 %)
+1648 of 3072 palette bytes need more than 4 bits  (53.6 %)
 ```
 
-If these were 12-bit values expanded into bytes, that figure would be 100 %.
-At 38 % it is barely above what random bytes would give. **The palettes are
-genuinely 24-bit**, and the executable
+and it is not concentrated anywhere: every one of the sixteen levels scores
+between 82 and 116 of its 192 palette bytes. If these were 12-bit values
+expanded into bytes the count would be zero. **The palettes are genuinely
+24-bit**, on every level, and the executable
 [writes them through BPLCON3's LOCT bit](06-executables.md) exactly as AGA
-requires. This is the second disc in the series to genuinely use AGA, after
-*Prey*'s CD32 release — and unlike *Prey* it does so in every level rather
-than in 6 of 14 screens.
+requires. This is the second disc in the series to use AGA's colour depth, after
+*Prey*'s CD32 release — and unlike *Prey*, which uses it on 6 of 14 screens,
+this one uses it in **every level**.
 
 Entry 0 is `FF 00 FF`, magenta, the transparency key.
 
