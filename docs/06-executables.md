@@ -55,7 +55,7 @@ ships, `freeanim.library` from ROM at boot, and `cd.device` once, from a
 384-byte command — and nothing else about it is CD32-specific at all.
 
 Seventy-two `4E AE` library calls in 1.6 MB is very few, and the top offsets
-are `-30`, `-552` (`OldOpenLibrary`), `-414` (`CloseLibrary`), `-54`, `-36`,
+are `-30`, `-552` (`OpenLibrary`), `-414` (`CloseLibrary`), `-54`, `-36`,
 `-228` and `-270` — the unlabelled ones sit on whichever library base happens
 to be in `a6`, which is not always `exec`. This is a program that borrows AmigaDOS to open
 files and then talks to the hardware directly. `speris-logos` makes **zero**
